@@ -17,7 +17,7 @@ const CLASS_DATA = [
     spells:[{
         Level: 1,
         Available:[{
-            
+
         }],
     }],
     levels: [
@@ -396,101 +396,118 @@ const CLASS_DATA = [
     spellAttribute: null,
     Features: [{
         level: 1,
-        features: [
-          {
+        features: [{
             name: "Rage",
             description:
               "You can imbue yourself with a primal power called Rage, a force that grants you extraordinary might and resilience. You can enter it as a Bonus Action if you aren't wearing Heavy armor. You can enter your Rage the number of times shown for your Barbarian level in the Rages column of the Barbarian Features table. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. While active, your Rage follows the rules below. Damage Resistance. You have Resistance to Bludgeoning, Piercing, and Slashing damage. Rage Damage. When you make an attack using Strength—with either a weapon or an Unarmed Strike—and deal damage to the target, you gain a bonus to the damage that increases as you gain levels as a Barbarian, as shown in the Rage Damage column of the Barbarian Features table. Strength Advantage. You have Advantage on Strength checks and Strength saving throws. No Concentration or Spells. You can't maintain Concentration, and you can't cast spells. Duration. The Rage lasts until the end of your next turn, and it ends early if you don Heavy armor or have the Incapacitated condition. If your Rage is still active on your next turn, you can extend the Rage for another round by doing one of the following: Make an attack roll against an enemy. Force an enemy to make a saving throw. Take a Bonus Action to extend your Rage. Each time the Rage is extended, it lasts until the end of your next turn. You can maintain a Rage for up to 10 minutes.",
+          },{
+            name: "unarmored defense",
+            description: "While you aren't wearing any armor, your base Armor Class equals 10 plus your Dexterity and Constitution modifiers. You can use a Shield and still gain this benefit.",
+          },{
+            name: "Weapon mastery",
+            description:"Your training with weapons allows you to use the mastery properties of two kinds of Simple or Martial Melee weapons of your choice, such as Greataxes and Handaxes. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices. When you reach certain Barbarian levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Barbarian Features table."
           },
           {
             level: 2,
             features: [{
-                name:"",
-                description: "",
+                name:"Danger Sense",
+                description: "You gain an uncanny sense of when things aren't as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition.",
+            },{
+                name: "Reckless Attack",
+                description: "You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on attack rolls using Strength until the start of your next turn, but attack rolls against you have Advantage during that time."
             }]
           },
           {
             level: 3,
             features: [{
-                name:"",
-                description: "",
+                name:"Barbarian Subclass",
+                description: "You gain a Barbarian subclass of your choice. The Path of the Berserker, Path of the Wild Heart, Path of the World Tree, and Path of the Zealot subclasses are detailed after this class’s description. A subclass is a specialization that grants you features at certain Barbarian levels. For the rest of your career, you gain each of your subclass’s features that are of your Barbarian level or lower.",
+            },{
+                name:"Primal Knowledge",
+                description:"You gain proficiency in another skill of your choice from the skill list available to Barbarians at level 1. In addition, while your Rage is active, you can channel primal power when you attempt certain tasks; whenever you make an ability check using one of the following skills, you can make it as a Strength check even if it normally uses a different ability: Acrobatics, Intimidation, Perception, Stealth, or Survival. When you use this ability, your Strength represents primal power coursing through you, honing your agility, bearing, and senses."
             }]
           },
           {
             level: 4,
             features: [{
-                name:"",
-                description: "",
+                name:"Ability Score Improvement",
+                description: "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Barbarian levels 8, 12, and 16.",
             }]
           },
           {
             level: 5,
             features: [{
-                name:"",
-                description: "",
+                name:"Extra Attack",
+                description: "You can attack twice instead of once whenever you take the Attack action on your turn.",
+            },{
+                name: "Fast Movement",
+                description:"Your speed increases by 10 feet while you aren't wearing Heavy armor."
             }]
           },
           {
             level: 6,
             features: [{
-                name:"",
-                description: "",
+                name:"Subclass Feature",
+                description: "Gain a subclass feature",
             }]
           },
           {
             level: 7,
             features: [{
-                name:"",
-                description: "",
+                name:"Feral Instinct",
+                description: "Your instincts are so honed that you have Advantage on Initiative rolls.",
+            },{
+                name: "Instinctive",
+                description:"As part of the Bonus Action you take to enter your Rage, you can move up to half your Speed."
             }]
           },
           {
             level: 8,
             features: [{
-                name:"",
-                description: "",
+                name:"Subclass Feature",
+                description: "Gain a subclass feature",
             }]
           },
           {
             level: 9,
             features: [{
-                name:"",
-                description: "",
+                name:"Brutal Strike",
+                description: "If you use Reckless Attack, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn. The chosen attack roll mustn't have Disadvantage. If the chosen attack roll hits, the target takes an extra 1d10 damage of the same type dealt by the weapon or Unarmed Strike, and you can cause one Brutal Strike effect of your choice. You have the following effect options. Forceful Blow. The target is pushed 15 feet straight away from you. You can then move up to half your Speed straight toward the target without provoking Opportunity Attacks. Hamstring Blow. The target’s Speed is reduced by 15 feet until the start of your next turn. A target can be affected by only one Hamstring Blow at a time— the most recent one",
             }]
           },
           {
             level: 10,
             features: [{
-                name:"",
-                description: "",
+                name:"Subclass Feature",
+                description: "Gain a subclass feature",
             }]
           },
           {
             level: 11,
             features: [{
-                name:"",
-                description: "",
+                name:"Relentless rage",
+                description: "Your Rage can keep you fighting despite grievous wounds. If you drop to 0 Hit Points while your Rage is active and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, your Hit Points instead change to a number equal to twice your Barbarian level. Each time you use this feature after the first, the DC increases by 5. When you finish a Short or Long Rest, the DC resets to 10.",
             }]
           },
           {
             level: 12,
             features: [{
-                name:"",
-                description: "",
+                name:"Subclass Feature",
+                description: "Gain a subclass feature",
             }]
           },
           {
             level: 13,
             features: [{
-                name:"",
-                description: "",
+                name:"Improved Brutal Strike",
+                description: "You have honed new ways to attack furiously. The following effects are now among your Brutal Strike options. Staggering Blow. The target has Disadvantage on the next saving throw it makes, and it can’t make Opportunity Attacks until the start of your next turn. Sundering Blow. Before the start of your next turn, the next attack roll made by another creature against the target gains a +5 bonus to the roll. An attack roll can gain only one Sundering Blow bonus.",
             }]
           },
           {
             level: 14,
             features: [{
-                name:"",
-                description: "",
+                name:"Subclass Feature",
+                description: "Gain a subclass feature",
             }]
           },
           {
