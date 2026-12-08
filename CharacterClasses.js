@@ -563,6 +563,7 @@ const CLASS_DATA = [
         LVL3: [{
             name: "Frenzy",
             description: "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack",
+        }],
         LVL6: [{
             name: "Mindless rage",
             description: "You have Immunity to the Charmed and Frightened conditions while your Rage is active. If you're Charmed or Frightened when you enter your Rage, the condition ends on you.",
@@ -643,11 +644,11 @@ const CLASS_DATA = [
             name: "Spirit Shield",
             description: "Beginning at 6th level, the guardian spirits that aid you can provide supernatural protection to those you defend. If you are raging and another creature you can see within 30 feet of you takes damage, you can use your reaction to reduce that damage by 2d6. When you reach certain levels in this class, you can reduce the damage by more: by 3d6 at 10th level and by 4d6 at 14th level.",
               }],
-        LVL9: [{
+        LVL10: [{
             name: "Consult the Spirits",
             description: "At 10th level, you gain the ability to consult with your ancestral spirits. When you do so, you cast the Augury or Clairvoyance spell, without using a spell slot or material components. Rather than creating a spherical sensor, this use of clairvoyance invisibly summons one of your ancestral spirits to the chosen location. Wisdom is your spellcasting ability for these spells. After you cast either spell in this way, you can't use this feature again until you finish a short or long rest.",
               }],
-        LVL15: [{
+        LVL14: [{
             name: "Vengeful Ancestors",
             description: "At 14th level, your ancestral spirits grow powerful enough to retaliate. When you use your Spirit Shield to reduce the damage of an attack, the attacker takes an amount of force damage that your Spirit Shield prevents.",
               }],
@@ -656,96 +657,190 @@ const CLASS_DATA = [
         SubName: "Path of the Battlerager",
         origin: "official",
         description: "Known as Kuldjargh (literally 'axe idiot') in Dwarvish, battleragers are dwarf followers of the gods of war and take the Path of the Battlerager. They specialize in wearing bulky, spiked armor and throwing themselves into combat, striking with their body itself and giving themselves over to the fury of battle.",
-        requirments:[Race===Dwarf],
-
-          },
-        ],
+        requirements: "Dwarf",
         LVL3: [{
-            name: "Steel Defender",
-            description: "By 3rd level, your tinkering has borne you a faithful companion, a steel defender. It's friendly to you and your companions, and it obeys your commands. See its game statistics in the Steel Defender stat block, which uses your proficiency bonus (PB) in several places. You determine the creature's appearance and whether it has two legs or four; your choice has no effect on its game statistics. In combat, the defender shares your initiative count, but it takes its turn immediately after yours. It can move and use its reaction on its own, but the only action it takes on its turn is the Dodge action, unless you take a bonus action on your turn to command it to take another action. That action can be one in its stat block or some other action. If you are incapacitated, the defender can take any action of its choice, not just Dodge. If the Mending spell is cast on it, it regains 2d6 hit points. If it has died within the last hour, you can use your smith's tools as an action to revive it, provided you are within 5 feet of it and you expend a spell slot of 1st level or higher. The steel defender returns to life after 1 minute with all its hit points restored. At the end of a long rest, you can create a new steel defender if you have smith's tools with you. If you already have a defender from this feature, the first one immediately perishes. The defender also perishes if you die.",
+            name: "battleRanger Armor",
+            description: "When you choose this path at 3rd level, you gain the ability to use spiked armor as a weapon./n While you are wearing spiked armor and are raging, you can use a bonus action to make one melee weapon attack with your armor spikes against a target within 5 feet of you. If the attack hits, the spikes deal 1d4 piercing damage. You use your Strength modifier for the attack and damage rolls. /n Additionally, when you use the Attack action to grapple a creature, the target takes 3 piercing damage if your grapple check succeeds.",
               }],
-        LVL5: [{
-            name: "Extra attack",
-            description: "Starting at 5th level, you can attack twice, rather than once, whenever you take the Attack action on your turn.",
+        LVL6: [{
+            name: "Reckless Abandon",
+            description: "Beginning at 6th level, when you use Reckless Attack while raging, you also gain temporary hit points equal to your Constitution modifier (minimum of 1). They vanish if any of them are left when your rage ends.",
               }],
-        LVL9: [{
-            name: "Arcane Jolt",
-            description: "At 9th level, you've learned new ways to channel arcane energy to harm or heal. When either you hit a target with a magic weapon attack or your steel defender hits a target, you can channel magical energy through the strike to create one of the following effects: The target takes an extra 2d6 force damage. Choose one creature or object you can see within 30 feet of the target. Healing energy flows into the chosen recipient, restoring 2d6 hit points to it. You can use this energy a number of times equal to your Intelligence modifier (minimum of once), but you can do so no more than once on a turn. You regain all expended uses when you finish a long rest.",
+        LVL10: [{
+            name: "Battleranger Charge",
+            description: "Beginning at 10th level, you can take the Dash action as a bonus action while you are raging.",
               }],
-        LVL15: [{
-            name: "Improved Defender",
-            description: "At 15th level, your Arcane Jolt and steel defender become more powerful: The extra damage and the healing of your Arcane Jolt both increase to 4d6. Your steel defender gains a +2 bonus to Armor Class. Whenever your steel defender uses its Deflect Attack, the attacker takes force damage equal to 1d4 + your Intelligence modifier.",
+        LVL14: [{
+            name: "Spiked Retribution",
+            description: "Starting at 14th level, when a creature within 5 feet of you hits you with a melee attack, the attacker takes 3 piercing damage if you are raging, aren't incapacitated, and are wearing spiked armor.",
               }],
     },
     {
-        SubName: "Cartographer",
+        SubName: "Path of the Storm Herald",
         origin: "official",
-        description: "An artificer who specializes as an Armorer modifies armor to function almost like a second skin.",
+        description: "Barbarians who follow the Path of the Storm Herald learn to harness their Rage into a mantle of primal magic that swirls around them like a storm. When in their Rage, these Barbarians tap into the elemental forces of nature to create powerful magical effects.",
         LVL3: [{
-            name: "Tools of the Trade",
-            description: "You gain the following benefits. Tool Proficiency. You gain proficiency with Calligrapher’s Supplies and Cartographer’s Tools. If you already have one of these proficiencies, you gain proficiency with one other type of Artisan’s Tools of your choice (or with two other types if you have both). Scroll Crafting. When you scribe a Spell Scroll using the crafting rules in the Player’s Handbook, the amount of time required to craft it is halved.",
+            name: "Storm Aura",
+            description: "Whenever you activate your Rage, choose Desert, Sea, or Tundra. You extend an aura in a 10-foot Emanation originating from yourself for the duration of your Rage. Your aura has an effect that activates when you enter your Rage, and you can activate the effect again on each of your turns as a Bonus Action. Your aura’s effect depends on the chosen environment, as detailed below. If your aura’s effect requires a saving throw, the DC equals 8 plus your Proficiency bonus plus your Constitution modifier.",
+            AuraOptions: [{
+                desert: " When this effect is activated, roll a number of d4s equal to your Rage Damage bonus, and add them together. Each creature in the aura must succeed on a Dexterity saving throw or take Fire damage equal to the number rolled. You can choose one creature you can see in your aura to automatically succeed on this saving throw",
+                Sea: "When this effect is activated, roll a number of d6s equal to your Rage Damage bonus, and add them together. You can then hurl a bolt of lightning at one other creature you can see within your aura. The target makes a Dexterity saving throw, taking Lightning damage equal to the number rolled on a failed save, or half as much damage on a successful one.",
+                Tundra: "When this effect is activated, roll a number of d4s equal to your Rage Damage bonus, and add them together. You can choose one other creature you can see within your aura to harry with icy spirits. The target must succeed on a Strength saving throw or it subtracts the number rolled from the next damage roll it makes before the start of your next turn.",
+            }],
               }],
-        LVL3:[{
-            name:"Adventurer's Atlas",
-            description:"Whenever you finish a Long Rest while holding Cartographer’s Tools, you can use that tool to create a set of magical maps by touching at least two creatures (one of whom can be yourself), up to a maximum number of creatures equal to 1 plus your Intelligence modifier (minimum of two creatures). Each target receives a magical map, which constantly updates to show the relative position of all the map holders but is illegible to all others. The maps last until you die or until you use this feature again, at which point any existing maps created by this feature immediately vanish. While carrying the map, a target gains the following benefits. Awareness. The target adds 1d4 to its Initiative rolls. Positioning. The target knows the location of all other map holders that are on the same plane of existence as itself. When casting a spell or creating another effect that requires being able to see the effect’s target, a map holder can target another map holder regardless of sight or cover, so long as the other map holder is still within the effect’s range."
+        LVL6:[{
+            name:"Storm Soul",
+            description:"The storm grants you benefits even when your aura isn’t active. The benefits are based on the environment you chose for your Storm Aura the last time you entered your Rage.",
+            AuraOptions: [{
+              desert: "You gain Resistance to Fire damage. As a Magic action, you can touch a flammable object that isn’t being worn or carried by anyone else and cause the object to start burning.",
+              Sea: "You gain Resistance to Fire damage. As a Magic action, you can touch a flammable object that isn’t being worn or carried by anyone else and cause the object to start burning.",
+              Tundra: "You gain Resistance to Fire damage. As a Magic action, you can touch a flammable object that isn’t being worn or carried by anyone else and cause the object to start burning.",
+            }]
               }],
-        LVL3:[{
-            name:"Mapping Magic",
-            description:"You gain the following benefits. Illuminated Cartography. You can cast Faerie Fire without expending a spell slot, outlining the affected creatures as if in ink. You can do so a number of times equal to your Intelligence modifier (minimum of once), and you regain all expended uses when you finish a Long Rest. Portal Jump. On your turn, you can spend an amount of movement equal to half your Speed (round down) to teleport to an unoccupied space you can see within 10 feet of yourself or within 5 feet of a creature that is within 30 feet of you and holding one of your Adventurer’s Atlas maps. You can’t use this benefit if your Speed is 0."
+        LVL10:[{
+            name:"Shielding Storm",
+            description:"You can use your mastery of the storm to protect others. Each creature of your choice within your Storm Aura has the damage Resistance you have from the Storm Soul feature."
               }],
-        LVL5: [{
-            name: "Guided Precision",
-            description: "Once per turn, whenever you cast a spell from your Cartographer Spells list or hit a creature affected by your Faerie Fire with an attack roll, you can add your Intelligence modifier to one damage roll of the spell or attack. In addition, taking damage can’t cause you to lose Concentration on Faerie Fire.",
+        LVL14: [{
+            name: "Raging Storm",
+            description: "The power of the storm you channel grows mightier, lashing out at your foes. The effect is based on the environment you choose for your Storm Aura.",
+            AuraOptions:[{
+              desert:"Once per turn, when a creature you can see fails its saving throw against your Storm Aura effect, you can cause it to start burning for 1 minute or until your Rage ends. A burning creature takes an extra 1d4 Fire damage (2d4 Fire damage total) at the start of each of its turns.",
+              Sea:"Whether the target fails or succeeds on its saving throw against your Storm Aura effect, a bolt of lightning leaps from the target to another target of your choice, which must be within 30 feet of the first target. The new target makes the same Dexterity saving throw as the first target.",
+              Tundra: "Once per turn, when a creature you can see fails its saving throw against your Storm Aura effect, you can cause it to take 2d4 Cold damage and its Speed is halved until the end of its next turn.",
+            }]
               }],
-        LVL9: [{
-            name: " Ingenious Movement",
-            description: "When you use your Flash of Genius, you or a willing creature of your choice that you can see within 30 feet of yourself can teleport up to 30 feet to an unoccupied space you can see as part of that same Reaction.",
-              }],
-        LVL15: [{
-            name: "Superior Atlas",
-            description: "Your Adventurer’s Atlas improves, gaining the following benefits. Safe Haven. When a map holder would be reduced to 0 Hit Points but not killed outright, that creature can destroy its map. The creature’s Hit Points instead change to a number equal to twice your Artificer level, and the creature is teleported to an unoccupied space within 5 feet of you or another map holder of its choice. Unerring Path. If you are one of the map holders for your Adventurer’s Atlas, you can cast Find the Path without expending a spell slot, without preparing the spell, and without needing spell components. Once you use this benefit, you can’t use it again until you finish a Long Rest.",
-              }],
+              
     },
-    ]
+    {
+      SubName: "Path of the Zealot",
+        origin: "official",
+        description: "Barbarians who walk the Path of the Zealot receive boons from a god or pantheon. These Barbarians experience their Rage as an ecstatic episode of divine union that infuses them with power. They are often allies to the priests and other followers of their god or pantheon.",
+        LVL3: [{
+            name: "Storm Aura",
+            description: "You can channel divine power into your strikes. On each of your turns while your Rage is active, the first creature you hit with a weapon or an Unarmed Strike takes extra damage equal to 1d6 plus half your Barbarian level (round down). The extra damage is Necrotic or Radiant; you choose the type each time you deal the damage."
+              }],
+        LVL3: [{
+          name:"Warrior of the gods",
+          description: "A divine entity helps ensure you can continue the fight. You have a pool of four d12s that you can spend to heal yourself. As a Bonus Action, you can expend dice from the pool, roll them, and regain a number of Hit Points equal to the roll’s total. Your pool regains all expended dice when you finish a Long Rest. The pool's maximum number of dice increases by one when you reach Barbarian levels 6 (5 dice), 12 (6 dice), and 17 (7 dice)."
+        }],
+        LVL6:[{
+            name:"Fanatical Focus",
+            description:"Once per active Rage, if you fail a saving throw, you can reroll it with a bonus equal to your Rage Damage bonus, and you must use the new roll.",
+              }],
+        LVL10:[{
+            name:"Zealous Presense",
+            description:"As a Bonus Action, you unleash a battle cry infused with divine energy. Up to ten other creatures of your choice within 60 feet of you gain Advantage on attack rolls and saving throws until the start of your next turn. Once you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
+              }],
+        LVL14: [{
+            name: "Raging Storm",
+            description: "When you activate your Rage, you can assume the form of a divine warrior. This form lasts for 1 minute or until you drop to 0 Hit Points. Once you use this feature, you can't do so again until you finish a Long Rest. While in this form, you gain the benefits below.",
+            Benifits:[{
+              Flight: "You have a Fly Speed equal to your Speed and can hover.",
+              resistance: "You have Resistance to Necrotic, Psychic, and Radiant damage.",
+              Revivication: " When a creature within 30 feet of you would drop to 0 Hit Points, you can take a Reaction to expend a use of your Rage to instead change the target’s Hit Points to a number equal to your Barbarian level.",
+            }]
+              }],
+              
+    },
+    {
+      name: "Path of the beast",
+      origin: "official",
+      description: "Barbarians who walk the Path of the Beast draw their rage from a bestial spark burning within their souls. That beast bursts forth in the throes of rage, physically transforming the barbarian. Such a barbarian might be inhabited by a primal spirit or be descended from shape-shifters. You can choose the origin of your feral might or determine it by rolling on the Origin of the Beast table.",
+      BeastOFOrigin:[{
+        1:"One of your parents is a lycanthrope, and you've inherited some of their curse.",
+        2:"You are descended from an archdruid and inherited the ability to partially change shape.",
+        3:"A fey spirit gifted you with the ability to adopt different bestial aspects.",
+        4:"An ancient animal spirit dwells within you, allowing you to walk this path.",
+      }],
+      LVL3: [{
+        name: "Form of the beast",
+        description: "Starting when you choose this path at 3rd level, when you enter your rage, you can transform, revealing the bestial power within you. Until the rage ends, you manifest a natural weapon. It counts as a simple melee weapon for you, and you add your Strength modifier to the attack and damage rolls when you attack with it, as normal. You choose the weapon’s form each time you rage:",
+        BeastForm: [{
+          Bite: "Your mouth transforms into a bestial muzzle or great mandibles (your choice). It deals 1d8 piercing damage on a hit. Once on each of your turns when you damage a creature with this bite, you regain a number of hit points equal to your proficiency bonus, provided you have less than half your hit points when you hit.",
+          Claws: "Each of your hands transforms into a claw, which you can use as a weapon if it’s empty. It deals 1d6 slashing damage on a hit. Once on each of your turns when you attack with a claw using the Attack action, you can make one additional claw attack as part of the same action.",
+          Tail: "You grow a lashing, spiny tail, which deals 1d8 piercing damage on a hit and has the reach property. If a creature you can see within 10 feet of you hits you with an attack roll, you can use your reaction to swipe your tail and roll a d8, applying a bonus to your AC equal to the number rolled, potentially causing the attack to miss you.",
+        }],
+      }],
+      LVL6: [{
+        name: "Beastial Soul",
+        description:"Beginning at 6th level, the feral power within you increases, causing the natural weapons of your Form of the Beast to count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage. You can also alter your form to help you adapt to your surroundings. When you finish a short or long rest, choose one of the following benefits, which lasts until you finish a short or long rest:",
+        Benifits: [{
+          1: "You gain a swimming speed equal to your walking speed, and you can breathe underwater.",
+          2: "You gain a climbing speed equal to your walking speed, and you can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.",
+          3: "When you jump, you can make a Strength (Athletics) check and extend your jump by a number of feet equal to the check’s total. You can make this special check only once per turn.",
+        }]
+      }],
+      LVL10: [{
+        name: "Infectious Fury",
+        description: "At 10th level, when you hit a creature with your natural weapons while you are raging, the beast within you can curse your target with rabid fury. The target must succeed on a Wisdom saving throw (DC equal to 8 + your Constitution modifier + your proficiency bonus) or suffer one of the following effects (your choice): The target must use its reaction to make a melee attack against another creature of your choice that you can see, Target takes 2d12 psychic damage. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      }],
+      LVL14: [{
+        name: "Call the Hunt",
+        description: "At 14th level, the beast within you grows so powerful that you can spread its ferocity to others and gain resilience from them joining your hunt. When you enter your rage, you can choose a number of other willing creatures you can see within 30 feet of you equal to your Constitution modifier (minimum of one creature). You gain 5 temporary hit points for each creature that accepts this feature. Until the rage ends, the chosen creatures can use the following benefit once on each of their turns: when the creature hits a target with an attack roll and deals damage to it, the creature can roll a d6 and gain a bonus to the damage equal to the number rolled. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      }],
+    },
+    {
+      name:"Path of Wild Magic",
+      origin: "official",
+      description: "",
+      LVL3: [{
+        name: "Magic Awareness",
+        description: "When you choose this path at 3rd level, as an action, you can open your awareness to the presence of concentrated magic. Until the end of your next turn, you know the location of any spell or magic item within 60 feet of you that isn’t behind total cover. When you sense a spell, you learn which school of magic it belongs to. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      }],
+      LVL3: [{
+        name: "Wild Surge",
+        description: "Also at 3rd level, the magical energy roiling inside you sometimes erupts from you. When you enter your rage, roll on the Wild Magic table (1D8) to determine the magical effect produced. If the effect requires a saving throw, the DC equals 8 + your proficiency bonus + your Constitution modifier.",
+        WildMagicTable: [{
+          1: "Each creature of your choice that you can see within 30 feet of you must succeed on a Constitution saving throw or take 1d12 necrotic damage. You also gain 1d12 temporary hit points.",
+          2: "You teleport up to 30 feet to an unoccupied space you can see. Until your rage ends, you can use this effect again on each of your turns as a bonus action.",
+          3: "An intangible spirit, which looks like a flumph or a pixie (your choice), appears within 5 feet of one creature of your choice that you can see within 30 feet of you. At the end of the current turn, the spirit explodes, and each creature within 5 feet of it must succeed on a Dexterity saving throw or take 1d6 force damage. Until your rage ends, you can use this effect again, summoning another spirit, on each of your turns as a bonus action.",
+          4: "Magic infuses one weapon of your choice that you are holding. Until your rage ends, the weapon's damage type changes to force, and it gains the light and thrown properties, with a normal range of 20 feet and a long range of 60 feet. If the weapon leaves your hand, the weapon reappears in your hand at the end of the current turn",
+          5: "Whenever a creature hits you with an attack roll before your rage ends, that creature takes 1d6 force damage, as magic lashes out in retribution.",
+          6: "Until your rage ends, you are surrounded by multicolored, protective lights; you gain a +1 bonus to AC, and while within 10 feet of you, your allies gain the same bonus.",
+          7: "Flowers and vines temporarily grow around you; until your rage ends, the ground within 15 feet of you is difficult terrain for your enemies.",
+          8: "A bolt of light shoots from your chest. Another creature of your choice that you can see within 30 feet of you must succeed on a Constitution saving throw or take 1d6 radiant damage and be blinded until the start of your next turn. Until your rage ends, you can use this effect again on each of your turns as a bonus action.",
+        }]
+      }],
+      LVL6: [{
+        name: "Bolstering Magic",
+        description: "Beginning at 6th level, you can harness your wild magic to bolster yourself or a companion. As an action, you can touch one creature (which can be yourself) and confer one of the following benefits of your choice to that creature: For 10 minutes, the creature can roll a d3 whenever making an attack roll or an ability check and add the number rolled to the d20 roll, Or Roll a d3. The creature regains one expended spell slot, the level of which equals the number rolled or lower (the creature’s choice). Once a creature receives this benefit, that creature can’t receive it again until after a long rest. You can take this action a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      }],
+      LVL10:[{
+        name: "Unstable BackLash",
+        description: "At 10th level, when you are imperiled during your rage, the magic within you can lash out; immediately after you take damage or fail a saving throw while raging, you can use your reaction to roll on the Wild Magic table and immediately produce the effect rolled. This effect replaces your current Wild Magic effect.",
+      }],
+      LVL14: [{
+        name: "Controlled Surge",
+        description: "At 14th level, whenever you roll on the Wild Magic table, you can roll the die twice and choose which of the two effects to unleash. If you roll the same number on both dice, you can ignore the number and choose any effect on the table",
+      }]
+    },
+    {
+      name:"Path of the Juggernaut",
+      origin: "HomeBrew",
+      description: "Juggernaut barbarians are siege engines in their own right, able to stand their ground and move their foes into positions of weakness. While raging, they make any battlefield their domain, shoving foes over mountainsides and destroying even the strongest structures with their attacks.",
+      LVL3: [{
+        name: "Thunderous Blows",
+        description: "Starting when you choose this path at 3rd level, your rage instills you with the strength to batter around your foes, making any battlefield your domain. Once per turn while raging, when you damage a creature with a melee attack, you can force the target to make a Strength saving throw (DC 8 + your proficiency bonus + your Strength modifier). On a failure, you push the target 5 feet away from you, and you can choose to immediately move 5 feet into the target’s previous position.",
+      }],
+      LVL3: [{
+        name: "Stance of the Mountain",
+        description: "You harness your fury to anchor your feet to the earth, shrugging off the blows of those who wish to topple you. Upon choosing this path at 3rd level, you cannot be knocked prone while raging unless you become unconscious.",
+      }],
+      LVL6:[{
+        name: "Demolishing Might",
+        description: "Beginning at 6th level, you can muster destructive force with your assault, shaking the core of even the strongest structures. All of your melee attacks gain the siege property (your attacks deal double damage to objects and structures). Your melee attacks against creatures of the construct type deal an additional 1d8 weapon damage",
+      }],
+      LVL10:[{
+        name: "OverWhelming Cleave",
+        description: "Upon reaching 10th level, you wade into armies of foes, great swings of your weapon striking any who threaten you. When you make a weapon attack while raging, you can make another attack as a bonus action with the same weapon against a different creature that is within 5 feet of the original target and within range of your weapon.",
+      }],
+      LVL14: [{
+        name: "Unstoppable",
+        description: "Starting at 14th level, you can choose to become unstoppable when you enter a rage. If you do so, for the duration of the rage your speed cannot be reduced, and you are immune to the frightened, paralyzed, and stunned conditions. If you are frightened, paralyzed, or stunned, you can still take your bonus action to enter your rage and suspend the effects for the duration of the rage. When your rage ends, you suffer one level of exhaustion.",
+      }]
+    }];
   
-
-    //   [
-    //     "Path of the Battlerager",
-    //     "official",
-    //     "Spiked armor deals damage on grapple. Reckless Abandon adds temp HP on Reckless Attack. Requires Dwarf.",
-    //   ],
-    //   [
-    //     "Path of the Storm Herald",
-    //     "official",
-    //     "Aura of lightning, fire, or cold. Desert: fire damage; Sea: lightning; Tundra: temp HP to allies.",
-    //   ],
-    //   [
-    //     "Path of the Zealot",
-    //     "official",
-    //     "Divine Fury: extra radiant/necrotic damage. Warrior of the Gods: resurrection spells use no material components. Rage at death.",
-    //   ],
-    //   [
-    //     "Path of the Beast",
-    //     "official",
-    //     "Beast Aspect: claws, bite, or tail. Bestial Soul: swim/climb speed or jump. Call the Hunt: allies gain temp HP.",
-    //   ],
-    //   [
-    //     "Path of Wild Magic",
-    //     "official",
-    //     "Wild Surge: random magical effects when raging. Magic Awareness: detect spells. Unstable Backlash: redirect damage to Wild Surge.",
-    //   ],
-    //   [
-    //     "Path of the Juggernaut",
-    //     "Homebrew",
-    //     "Unstoppable: cannot be knocked prone while raging. Pulverizing Blow: knock enemies back 15ft on hit. Overwhelming Cleave: attack multiple creatures in a line. Juggernaut's Rush: charge through enemies.",
-    //   ],
-    //   [
-    //     "Path of the Dragon",
-    //     "Homebrew",
-    //     "Draconic Rage: breath weapon during rage, choose damage type. Dragon Hide: natural AC. Frightful Presence: frighten enemies on rage entry. Wings at 14th level.",
-    //   ],
-    // ],
-  // },
 // if (Options== "Character-inputs"){
 // let CharacterInputs = [
 //   {
@@ -875,402 +970,532 @@ function createCharacterSheet() {
     sheet.appendChild(subclassDescription);
   }
 }
-
-const backgrounddisplay = document.getElementById("backgroundinput");
 const backGround = [
-  ["Acolyte", "Insight (Wis), Religion (Int)", "none", "15 gp"],
-  ["Anthropologist", "Insight (Wis), Religion (Int)", "none", "10 gp"],
-  [
-    "Archaeologist",
-    "History (Int), Survival (Wis)",
-    "Any x1	Choose 1: cartographers tools, navigators tools",
-    "25 gp",
-  ],
-  [
-    "Athlete",
-    "Acrobatics (Dex), Athletics (Str)",
-    "Any x1	Vehicles (Land)",
-    "10 gp",
-  ],
-  [
-    "Azorius Functionary",
-    "Insight (Wis), Intimidation (Cha)",
-    "Any x2	None",
-    "10 gp",
-  ],
-  [
-    "Black Fist Double Agent",
-    "CoS (AL)	Deception (Cha), Insight (Wis)",
-    "Any X2; Disguise kit, and choose 1: artisans tools x1, gaming set x1",
-    "15 gp",
-  ],
-  [
-    "Boros Legionnaire",
-    "Athletics (Str), Intimidation (Cha)",
-    "Choose 1: Celestial, Draconic, Goblin, Minotaur	Choose 1: cartographers tools, navigators tools",
-    "2 gp",
-  ],
-  [
-    "Caravan Specialist",
-    "Animal Handling (Wis), Survival (Wis)",
-    "Any x1	Vehicles (land)",
-    "10 gp",
-  ],
-  [
-    "Celebrity Adventurers Scion",
-    "Perception (Wis), Performance (Cha)",
-    "Any x2	Disguise kit",
-    "30 gp",
-  ],
-  [
-    "Charlatan",
-    ",Deception (Cha), Sleight of Hand (Dex)",
-    "Disguise kit, forgery kit",
-    "15 gp",
-  ],
-  ["City Watch", "Athletics (Str), Insight (Wis)", "None", "10 gp"],
-  [
-    "Clan Crafter",
-    "History (Int), Insight (Wis)",
-    "Any x1	Artisans tools",
-    "15 gp",
-  ],
-  [
-    "Cloistered Scholar",
-    "History (Int)",
-    "choose 1: Arcana (Int), Nature (Int), Religion (Int)",
-    "10 gp",
-  ],
-  [
-    "Cormanthor Refugee",
-    "Nature (Int), Survival (Wis)",
-    "Artisans tools",
-    "5 gp",
-  ],
-  ["Courtier", "Insight (Wis), Persuasion (Cha)", "None", "5 gp"],
-  [
-    " Criminal",
-    "Deception (Cha), Stealth (Dex)",
-    "Gaming set x1, thieves tools",
-    "15 gp",
-  ],
-  ["Dimir Operative", "Deception (Cha), Stealth (Dex)", "None", "Special"],
-  [
-    "Dragon Casualty",
-    "Intimidation (Cha), Survival (Wis)",
-    "Special (see page)",
-    "5 gp",
-  ],
-  ["Earthspur Miner", "Athletics (Str), Survival (Wis)", "None", "5 gp"],
-  [
-    "Entertainer",
-    "Acrobatics (Dex), Performance (Cha)",
-    "Disguise kit, musical instrument x1",
-    "15 gp",
-  ],
-  ["Faceless", "Deception (Cha), Intimidation (Cha)", "Disguise kit", "10 gp"],
-  [
-    "Faction Agent",
-    "Insight (Wis), and choose 1: special (see page)",
-    "None",
-    "15 gp",
-  ],
-  [
-    "Failed Merchant",
-    "Investigation (Int), Persuasion (Cha)",
-    "Artisans tools x1",
-    "10 gp",
-  ],
-  [
-    "Far Traveler",
-    "Insight (Wis), Perception (Wis)",
-    "Choose 1: musical instrument x1, gaming set x1",
-    "5 gp",
-  ],
-  [
-    "Feylost",
-    "Deception (Cha), Survival (Wis)",
-    "Musical instrument x1",
-    "8 gp",
-  ],
-  ["Fisher", "History (Int), Survival (Wis)", "None", "10 gp"],
-  [
-    "Folk Hero",
-    "Animal Handling (Wis), Survival (Wis)",
-    "Artisans tools x1, vehicles (land)",
-    "10 gp",
-  ],
-  ["Gambler", "Deception (Cha), Insight (Wis)", "Gaming set x1", "15 gp"],
-  [
-    "Gate Urchin",
-    "Deception (Cha), Sleight of Hand (Dex)",
-    "Musical instrument x1, thieves tools",
-    "10 gp",
-  ],
-  ["Gate Warden", "Persuasion (Cha), Survival (Wis)", "None", "10 gp"],
-  ["Giant Foundling", "Intimidation (Cha), Survival (Wis)", "None", "10 gp"],
-  ["Golgari Agent", "Nature (Int), Survival (Wis)", "Poisoners Kit", "10 gp"],
-  [
-    "Grinner",
-    "Deception (Cha), Performance (Cha)",
-    "Musical instrument x1, thieves tools",
-    "15 gp",
-  ],
-  ["Gruul Anarch", "Animal Handling (Wis), Athletics (Str)", "None", "10 gp"],
-  [
-    "Guild Artisan	",
-    "Insight (Wis), Persuasion (Cha)",
-    "Artisans tools x1",
-    "15 gp",
-  ],
-  [
-    "Harborfolk",
-    "Athletics (Str), Sleight of Hand (Dex)",
-    "Gaming set x1, vehicles (water)",
-    "5 gp",
-  ],
-  [
-    "Haunted One",
-    "Choose 2: Arcana (Int), Investigation (Int), Religion (Int), Survival (Wis)",
-    "None",
-    "1 sp",
-  ],
-  ["Hermit", "Medicine (Wis), Religion (Int)", "Herbalism kit", "5 gp"],
-  [
-    "Hillsfar Merchant",
-    "Insight (Wis), Persuasion (Cha)",
-    "Vehicles (land), vehicles (water)",
-    "25 gp",
-  ],
-  [
-    "Hillsfar Smuggler",
-    "Perception (Wis), Stealth (Dex)",
-    "Forgery kit",
-    "5 gp",
-  ],
-  ["House Agent", "Investigation (Int), Persuasion (Cha)", "none", "20 gp"],
-  [
-    "Inheritor",
-    "Survival (Wis), and choose 1: Arcana (Int), History (Int), Religion (Int)",
-    "Gaming set x1, musical instrument x1",
-    "15 gp",
-  ],
-  [
-    "Initiate",
-    "Athletics (Str), Intimidation (Cha)",
-    "Gaming set x1, vehicles (land)",
-    "15 gp",
-  ],
-  [
-    "Inquisitor",
-    "Investigation (Int), Religion (Int)",
-    "Artisans tools x1, thieves tools",
-    "15 gp",
-  ],
-  [
-    "Investigator",
-    "Choose 2: Insight (Wis), Investigation (Int), Perception (Wis)",
-    "Disguise kit, thieves tools",
-    "10 gp",
-  ],
-  [
-    "Iron Route Bandit",
-    "Animal Handling (Wis), Stealth (Dex)",
-    "Gaming set x1, vehicles (land)",
-    "5 gp",
-  ],
-  [
-    "Izzet Engineer",
-    "Arcana (Int), Investigation (Int)",
-    "Artisans tools x1",
-    "5 gp",
-  ],
-  [
-    "Knight of the Order",
-    "Persuasion (Cha)",
-    "Choose 1: gaming set x1, musical instrument",
-    "10 gp",
-  ],
-  ["Knight of Solamnia", "Athletics (Str), Survival (Wis)", "None", "10 gp"],
-  ["Lorehold Student", "History (Int), Religion (Int)", "None", "15 gp"],
-  ["Mage of High Sorcery", "Arcana (Int), History (Int)", "None", "10 gp"],
-  [
-    "Marine",
-    "Athletics (Str), Survival (Wis)",
-    "Vehicles (water, land)",
-    "10 gp",
-  ],
-  [
-    "Mercenary Veteran",
-    "Athletics (Str), Persuasion (Cha)",
-    "Gaming set x1, vehicles (land)",
-    "10 gp",
-  ],
-  [
-    "Mulmaster Aristocrat",
-    "Deception (Cha), Performance (Cha)",
-    "Artisans tools x1, musical instrument x1",
-    "10 gp",
-  ],
-  ["Noble", "History (Int), Persuasion (Cha)", "Gaming set x1", "25 gp"],
-  [
-    "Orzhov Representative",
-    "Intimidation (Cha), Religion (Int)",
-    "None",
-    "1 pp",
-  ],
-  [
-    "Outlander",
-    "Athletics (Str), Survival (Wis)",
-    "Any x1	Musical instrument",
-    "10 gp",
-  ],
-  [
-    "Phlan Insurgent",
-    "Stealth (Dex), Survival (Wis)",
-    "Artisans tools x1, vehicles (land)",
-    "5 gp",
-  ],
-  [
-    "Phlan Refugee",
-    "Athletics (Str), Insight (Wis)",
-    "Artisans tools",
-    "15 gp",
-  ],
-  ["Plaintiff", "Medicine (Wis), Persuasion (Cha)", "Artisans tools", "20 gp"],
-  ["Planar Philosopher", "Arcana (Int), Persuasion (Cha)", "None", "10 gp"],
-  [
-    "Prismari Student",
-    "Acrobatics (Dex), Performance (Cha)",
-    "Choose 1: musical instrument x1, artisans tools x1",
-    "10 gp",
-  ],
-  [
-    "Quandrix Student",
-    "Arcana (Int), Nature (Int)",
-    "Artisans tools x1",
-    "15 gp",
-  ],
-  [
-    "Rakdos Cultist",
-    "Acrobatics (Dex), Performance (Cha)",
-    "Musical instrument x1",
-    "10 gp",
-  ],
-  [
-    "Rival Intern",
-    "History (Int), Investigation (Int)",
-    "Artisans tools x1",
-    "10 gp",
-  ],
-  ["Rune Carver", "History (Int), Perception (Wis)", "None", "10 gp"],
-  ["Sage", "Arcana (Int), History (Int)", "None", "10 gp"],
-  [
-    "Sailor",
-    "Athletics (Str), Perception (Wis)",
-    "Navigators tools, vehicles (water)",
-    "10 gp",
-  ],
-  [
-    "Secret Identity",
-    "Deception (Cha), Stealth (Dex)",
-    "Disguise kit, forgery kit",
-    "5 gp",
-  ],
-  [
-    "Selesnya Initiate",
-    "Nature (Int), Persuasion (Cha)",
-    "Choose 1: artisans tools x1, musical instrument x1",
-    "5 gp",
-  ],
-  [
-    "Shade Fanatic",
-    "Deception (Cha), Intimidation (Cha)",
-    "Forgery kit",
-    "15 gp",
-  ],
-  [
-    "Shipwright",
-    "History (Int), Perception (Wis)",
-    "Carpenters tools, vehicles (water)",
-    "10 gp",
-  ],
-  ["Silverquill", "Intimidation (Cha), Persuasion (Cha)", "None", "15 gp"],
-  ["Simic Scientist", "Arcana (Int), Medicine (Wis)", "None", "10 gp"],
-  ["Smuggler", "Athletics (Str), Deception (Cha)", "Vehicles (water)", "15 gp"],
-  [
-    "Soldier",
-    "Athletics (Str), Intimidation (Cha)",
-    "Gaming set x1, vehicles (land)",
-    "10 gp",
-  ],
-  [
-    "Stojanow Prisoner",
-    "Deception (Cha), Perception (Wis)",
-    "Gaming set x1, thieves tools",
-    "10 gp",
-  ],
-  [
-    "Ticklebelly Nomad",
-    "Animal handling (Wis), Nature (Int)",
-    "Herbalism kit",
-    "5 gp",
-  ],
-  [
-    "Trade Sheriff",
-    "Investigation (Int), Persuasion (Cha)",
-    "Thieves tools",
-    "17 gp",
-  ],
-  [
-    "Urban Bounty Hunter",
-    "Choose 2: Deception (Cha), Insight (Wis), Persuasion (Cha), Stealth (Dex)",
-    "Choose 2: gaming set x1, musical instrument x1, thieves tools",
-    "20 gp",
-  ],
-  [
-    "Urchin",
-    "Sleight of Hand (Dex), Stealth (Dex)",
-    "Disguise kit, thieves tools",
-    "10 gp",
-  ],
-  [
-    "Uthgardt Tribe Member",
-    "Athletics (Str), Survival (Wis)",
-    "Any x1	Choose 1: artisans tools x1, musical instrument x1",
-    "10 gp",
-  ],
-  [
-    "Vizier",
-    "History (Int), Religion (Int)",
-    "Artisans tools x1, musical instrument x1",
-    "25 gp",
-  ],
-  [
-    "Volstrucker Agent",
-    "Deception (Cha), Stealth (Dex)",
-    "Poisoners kit",
-    "10 gp",
-  ],
-  [
-    "Waterdhavian Noble",
-    "History (Int), Persuasion (Cha)",
-    "Choose 1: gaming set x1, musical instrument x1",
-    "20 gp",
-  ],
-  [
-    "Witchlight Hand",
-    "Performance (Cha), Sleight of Hand (Dex)",
-    "Choose 1: disguise kit, musical instrument x1",
-    "8 gp",
-  ],
-  [
-    "Witherbloom Student",
-    "Nature (Int), Survival (Wis)",
-    "Any x1	Herbalism kit",
-    "15 gp",
-  ],
+  {
+    name: "Acolyte",
+    skills: "Insight (Wis), Religion (Int)",
+    equipment: "none",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Anthropologist",
+    skills: "Insight (Wis), Religion (Int)",
+    equipment: "none",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Archaeologist",
+    skills: "History (Int), Survival (Wis)",
+    equipment: "Any x1, Choose 1: cartographers tools, navigators tools",
+    additionalGold: "25 gp"
+  },
+  {
+    name: "Athlete",
+    skills: "Acrobatics (Dex), Athletics (Str)",
+    equipment: "Any x1, Vehicles (Land)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Azorius Functionary",
+    skills: "Insight (Wis), Intimidation (Cha)",
+    equipment: "Any x2, None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Black Fist Double Agent",
+    skills: "Deception (Cha), Insight (Wis)",
+    equipment: "Any x2, Disguise kit, Choose 1: artisans tools x1, gaming set x1",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Boros Legionnaire",
+    skills: "Athletics (Str), Intimidation (Cha)",
+    equipment: "Choose 1: Celestial, Draconic, Goblin, Minotaur; Choose 1: cartographers tools, navigators tools",
+    additionalGold: "2 gp"
+  },
+  {
+    name: "Caravan Specialist",
+    skills: "Animal Handling (Wis), Survival (Wis)",
+    equipment: "Any x1, Vehicles (land)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Celebrity Adventurers Scion",
+    skills: "Perception (Wis), Performance (Cha)",
+    equipment: "Any x2, Disguise kit",
+    additionalGold: "30 gp"
+  },
+  {
+    name: "Charlatan",
+    skills: "Deception (Cha), Sleight of Hand (Dex)",
+    equipment: "Disguise kit, forgery kit",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "City Watch",
+    skills: "Athletics (Str), Insight (Wis)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Clan Crafter",
+    skills: "History (Int), Insight (Wis)",
+    equipment: "Any x1, Artisans tools",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Cloistered Scholar",
+    skills: "History (Int), Choose 1: Arcana (Int), Nature (Int), Religion (Int)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Cormanthor Refugee",
+    skills: "Nature (Int), Survival (Wis)",
+    equipment: "Artisans tools",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Courtier",
+    skills: "Insight (Wis), Persuasion (Cha)",
+    equipment: "None",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Criminal",
+    skills: "Deception (Cha), Stealth (Dex)",
+    equipment: "Gaming set x1, thieves tools",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Dimir Operative",
+    skills: "Deception (Cha), Stealth (Dex)",
+    equipment: "None",
+    additionalGold: "Special"
+  },
+  {
+    name: "Dragon Casualty",
+    skills: "Intimidation (Cha), Survival (Wis)",
+    equipment: "Special (see page)",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Earthspur Miner",
+    skills: "Athletics (Str), Survival (Wis)",
+    equipment: "None",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Entertainer",
+    skills: "Acrobatics (Dex), Performance (Cha)",
+    equipment: "Disguise kit, musical instrument x1",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Faceless",
+    skills: "Deception (Cha), Intimidation (Cha)",
+    equipment: "Disguise kit",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Faction Agent",
+    skills: "Insight (Wis), Choose 1: special (see page)",
+    equipment: "None",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Failed Merchant",
+    skills: "Investigation (Int), Persuasion (Cha)",
+    equipment: "Artisans tools x1",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Far Traveler",
+    skills: "Insight (Wis), Perception (Wis)",
+    equipment: "Choose 1: musical instrument x1, gaming set x1",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Feylost",
+    skills: "Deception (Cha), Survival (Wis)",
+    equipment: "Musical instrument x1",
+    additionalGold: "8 gp"
+  },
+  {
+    name: "Fisher",
+    skills: "History (Int), Survival (Wis)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Folk Hero",
+    skills: "Animal Handling (Wis), Survival (Wis)",
+    equipment: "Artisans tools x1, vehicles (land)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Gambler",
+    skills: "Deception (Cha), Insight (Wis)",
+    equipment: "Gaming set x1",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Gate Urchin",
+    skills: "Deception (Cha), Sleight of Hand (Dex)",
+    equipment: "Musical instrument x1, thieves tools",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Gate Warden",
+    skills: "Persuasion (Cha), Survival (Wis)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Giant Foundling",
+    skills: "Intimidation (Cha), Survival (Wis)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Golgari Agent",
+    skills: "Nature (Int), Survival (Wis)",
+    equipment: "Poisoners Kit",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Grinner",
+    skills: "Deception (Cha), Performance (Cha)",
+    equipment: "Musical instrument x1, thieves tools",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Gruul Anarch",
+    skills: "Animal Handling (Wis), Athletics (Str)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Guild Artisan",
+    skills: "Insight (Wis), Persuasion (Cha)",
+    equipment: "Artisans tools x1",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Harborfolk",
+    skills: "Athletics (Str), Sleight of Hand (Dex)",
+    equipment: "Gaming set x1, vehicles (water)",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Haunted One",
+    skills: "Choose 2: Arcana (Int), Investigation (Int), Religion (Int), Survival (Wis)",
+    equipment: "None",
+    additionalGold: "1 sp"
+  },
+  {
+    name: "Hermit",
+    skills: "Medicine (Wis), Religion (Int)",
+    equipment: "Herbalism kit",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Hillsfar Merchant",
+    skills: "Insight (Wis), Persuasion (Cha)",
+    equipment: "Vehicles (land), vehicles (water)",
+    additionalGold: "25 gp"
+  },
+  {
+    name: "Hillsfar Smuggler",
+    skills: "Perception (Wis), Stealth (Dex)",
+    equipment: "Forgery kit",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "House Agent",
+    skills: "Investigation (Int), Persuasion (Cha)",
+    equipment: "None",
+    additionalGold: "20 gp"
+  },
+  {
+    name: "Inheritor",
+    skills: "Survival (Wis), Choose 1: Arcana (Int), History (Int), Religion (Int)",
+    equipment: "Gaming set x1, musical instrument x1",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Initiate",
+    skills: "Athletics (Str), Intimidation (Cha)",
+    equipment: "Gaming set x1, vehicles (land)",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Inquisitor",
+    skills: "Investigation (Int), Religion (Int)",
+    equipment: "Artisans tools x1, thieves tools",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Investigator",
+    skills: "Choose 2: Insight (Wis), Investigation (Int), Perception (Wis)",
+    equipment: "Disguise kit, thieves tools",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Iron Route Bandit",
+    skills: "Animal Handling (Wis), Stealth (Dex)",
+    equipment: "Gaming set x1, vehicles (land)",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Izzet Engineer",
+    skills: "Arcana (Int), Investigation (Int)",
+    equipment: "Artisans tools x1",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Knight of the Order",
+    skills: "Persuasion (Cha)",
+    equipment: "Choose 1: gaming set x1, musical instrument",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Knight of Solamnia",
+    skills: "Athletics (Str), Survival (Wis)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Lorehold Student",
+    skills: "History (Int), Religion (Int)",
+    equipment: "None",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Mage of High Sorcery",
+    skills: "Arcana (Int), History (Int)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Marine",
+    skills: "Athletics (Str), Survival (Wis)",
+    equipment: "Vehicles (water, land)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Mercenary Veteran",
+    skills: "Athletics (Str), Persuasion (Cha)",
+    equipment: "Gaming set x1, vehicles (land)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Mulmaster Aristocrat",
+    skills: "Deception (Cha), Performance (Cha)",
+    equipment: "Artisans tools x1, musical instrument x1",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Noble",
+    skills: "History (Int), Persuasion (Cha)",
+    equipment: "Gaming set x1",
+    additionalGold: "25 gp"
+  },
+  {
+    name: "Orzhov Representative",
+    skills: "Intimidation (Cha), Religion (Int)",
+    equipment: "None",
+    additionalGold: "1 pp"
+  },
+  {
+    name: "Outlander",
+    skills: "Athletics (Str), Survival (Wis)",
+    equipment: "Any x1, Musical instrument",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Phlan Insurgent",
+    skills: "Stealth (Dex), Survival (Wis)",
+    equipment: "Artisans tools x1, vehicles (land)",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Phlan Refugee",
+    skills: "Athletics (Str), Insight (Wis)",
+    equipment: "Artisans tools",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Plaintiff",
+    skills: "Medicine (Wis), Persuasion (Cha)",
+    equipment: "Artisans tools",
+    additionalGold: "20 gp"
+  },
+  {
+    name: "Planar Philosopher",
+    skills: "Arcana (Int), Persuasion (Cha)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Prismari Student",
+    skills: "Acrobatics (Dex), Performance (Cha)",
+    equipment: "Choose 1: musical instrument x1, artisans tools x1",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Quandrix Student",
+    skills: "Arcana (Int), Nature (Int)",
+    equipment: "Artisans tools x1",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Rakdos Cultist",
+    skills: "Acrobatics (Dex), Performance (Cha)",
+    equipment: "Musical instrument x1",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Rival Intern",
+    skills: "History (Int), Investigation (Int)",
+    equipment: "Artisans tools x1",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Rune Carver",
+    skills: "History (Int), Perception (Wis)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Sage",
+    skills: "Arcana (Int), History (Int)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Sailor",
+    skills: "Athletics (Str), Perception (Wis)",
+    equipment: "Navigators tools, vehicles (water)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Secret Identity",
+    skills: "Deception (Cha), Stealth (Dex)",
+    equipment: "Disguise kit, forgery kit",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Selesnya Initiate",
+    skills: "Nature (Int), Persuasion (Cha)",
+    equipment: "Choose 1: artisans tools x1, musical instrument x1",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Shade Fanatic",
+    skills: "Deception (Cha), Intimidation (Cha)",
+    equipment: "Forgery kit",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Shipwright",
+    skills: "History (Int), Perception (Wis)",
+    equipment: "Carpenters tools, vehicles (water)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Silverquill",
+    skills: "Intimidation (Cha), Persuasion (Cha)",
+    equipment: "None",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Simic Scientist",
+    skills: "Arcana (Int), Medicine (Wis)",
+    equipment: "None",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Smuggler",
+    skills: "Athletics (Str), Deception (Cha)",
+    equipment: "Vehicles (water)",
+    additionalGold: "15 gp"
+  },
+  {
+    name: "Soldier",
+    skills: "Athletics (Str), Intimidation (Cha)",
+    equipment: "Gaming set x1, vehicles (land)",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Stojanow Prisoner",
+    skills: "Deception (Cha), Perception (Wis)",
+    equipment: "Gaming set x1, thieves tools",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Ticklebelly Nomad",
+    skills: "Animal Handling (Wis), Nature (Int)",
+    equipment: "Herbalism kit",
+    additionalGold: "5 gp"
+  },
+  {
+    name: "Trade Sheriff",
+    skills: "Investigation (Int), Persuasion (Cha)",
+    equipment: "Thieves tools",
+    additionalGold: "17 gp"
+  },
+  {
+    name: "Urban Bounty Hunter",
+    skills: "Choose 2: Deception (Cha), Insight (Wis), Persuasion (Cha), Stealth (Dex)",
+    equipment: "Choose 2: gaming set x1, musical instrument x1, thieves tools",
+    additionalGold: "20 gp"
+  },
+  {
+    name: "Urchin",
+    skills: "Sleight of Hand (Dex), Stealth (Dex)",
+    equipment: "Disguise kit, thieves tools",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Uthgardt Tribe Member",
+    skills: "Athletics (Str), Survival (Wis)",
+    equipment: "Any x1, Choose 1: artisans tools x1, musical instrument x1",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Vizier",
+    skills: "History (Int), Religion (Int)",
+    equipment: "Artisans tools x1, musical instrument x1",
+    additionalGold: "25 gp"
+  },
+  {
+    name: "Volstrucker Agent",
+    skills: "Deception (Cha), Stealth (Dex)",
+    equipment: "Poisoners kit",
+    additionalGold: "10 gp"
+  },
+  {
+    name: "Waterdhavian Noble",
+    skills: "History (Int), Persuasion (Cha)",
+    equipment: "Choose 1: gaming set x1, musical instrument x1",
+    additionalGold: "20 gp"
+  },
+  {
+    name: "Witchlight Hand",
+    skills: "Performance (Cha), Sleight of Hand (Dex)",
+    equipment: "Choose 1: disguise kit, musical instrument x1",
+    additionalGold: "8 gp"
+  },
+  {
+    name: "Witherbloom Student",
+    skills: "Nature (Int), Survival (Wis)",
+    equipment: "Any x1, Herbalism kit",
+    additionalGold: "15 gp"
+  }
 ];
+const backgrounddisplay = document.getElementById("backgroundinput");
+
 
 const selectedBackground = backgrounddisplay?.value ?? "";
 const Backgrounddisplay = backGround.find(
