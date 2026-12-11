@@ -1,0 +1,8 @@
+.MainContent{
+    width: fit-content;
+    height: 600px;
+    padding: auto;
+    margin: 10px;
+    justify-content: center;
+    align-items: center;
+}
