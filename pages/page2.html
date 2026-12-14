@@ -3,10 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <link href="css.css" src="stylesheet">
+     <link href="css.css" rel="stylesheet">
     <title>Ability Scores</title>
 </head>
 <body>
-    
+    <div class="MainContent">
+        <button id="rollStats" type="button">Roll Stats</button>
+      <form id="abilityForm" style=" display: flex; flex-direction: column;">
+    <label for="strength">Strength</label>
+    <input type="number" id="strength" min="1" max="30" value="10">
+
+    <label for="dexterity">Dexterity</label>
+    <input type="number" id="dexterity" min="1" max="30" value="10">
+
+    <label for="constitution">Constitution</label>
+    <input type="number" id="constitution" min="1" max="30" value="10">
+
+    <label for="intelligence">Intelligence</label>
+    <input type="number" id="intelligence" min="1" max="30" value="10">
+
+    <label for="wisdom">Wisdom</label>
+    <input type="number" id="wisdom" min="1" max="30" value="10">
+
+    <label for="charisma">Charisma</label>
+    <input type="number" id="charisma" min="1" max="30" value="10">
+
+    <button type="submit">Save Ability Scores</button>
+</form>
+    </div>
+        <button class="nextPage"> Next </button>
+    <script src="character inputs\AbilityScore.js"></script>
 </body>
 </html>
