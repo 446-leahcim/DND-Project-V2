@@ -27,3 +27,16 @@ body{
     padding: 5px;
 
 }
+#classChoiceBox{
+    margin: auto;
+    border: 2px solid black;
+    padding: 5px;
+    width: fit-content;
+    scroll-behavior: auto;
+}
+#RaceBox{
+    margin: auto;
+    border: 2px solid black;
+    padding: 5px;
+    width: fit-content;
+}

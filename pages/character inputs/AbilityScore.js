@@ -45,7 +45,7 @@ abilityForm.addEventListener("submit", function(event) {
     localStorage.setItem("abilityScores", JSON.stringify(abilityScores));
 });
 
-function statRoll(min = 3, max = 20) {
+function statRoll(min = 3, max = 18) {
     const minCeiled = Math.ceil(min);
     const maxFloored = Math.floor(max);
     return Math.floor(Math.random() * (maxFloored - minCeiled + 1)) + minCeiled;

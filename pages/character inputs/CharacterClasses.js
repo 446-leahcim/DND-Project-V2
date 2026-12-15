@@ -1,6 +1,8 @@
 const classSelect = document.getElementById("classSelect");
 const subclassSelect = document.getElementById("SubclassSelect");
-const subclassDescription = document.getElementById("subclassDescription");
+const classFeaturesDisplay = document.getElementById("ClassFeatures");
+const subclassFeaturesDisplay = document.getElementById("subclassFeatures");
+const levelInput = document.getElementById("LVLSelect");
 const CLASS_DATA = [
   {
     ClassName: "Artificer",
@@ -891,6 +893,91 @@ function getSubclasses(characterClass) {
   return [...subclassesByName.values()];
 }
 
+function getSelectedLevel() {
+  const level = Number(levelInput.value);
+  return Number.isInteger(level) && level >= 1 ? level : 1;
+}
+
+function appendFeatureList(container, features) {
+  if (!Array.isArray(features) || features.length === 0) return;
+
+  const list = document.createElement("ul");
+
+  features.forEach((feature) => {
+    if (!feature || typeof feature !== "object") return;
+    if (!feature.name && !feature.description && !Array.isArray(feature.features)) return;
+
+    const item = document.createElement("li");
+    if (feature.name) {
+      const name = document.createElement("strong");
+      name.textContent = feature.name;
+      item.appendChild(name);
+    }
+
+    if (feature.description) {
+      const description = document.createElement("p");
+      description.textContent = feature.description;
+      item.appendChild(description);
+    }
+
+    appendFeatureList(item, feature.features);
+    list.appendChild(item);
+  });
+
+  if (list.childElementCount > 0) container.appendChild(list);
+}
+
+function renderClassFeatures() {
+  classFeaturesDisplay.replaceChildren();
+
+  const selectedClass = CLASS_DATA.find(
+    (characterClass) => characterClass.ClassName === classSelect.value,
+  );
+  if (!selectedClass) return;
+
+  const level = getSelectedLevel();
+  const heading = document.createElement("h3");
+  heading.textContent = `${selectedClass.ClassName} Features (Level ${level})`;
+  classFeaturesDisplay.appendChild(heading);
+
+  const features = (selectedClass.levels ?? [])
+    .filter((entry) => entry.level <= level)
+    .flatMap((entry) => entry.features ?? []);
+  appendFeatureList(classFeaturesDisplay, features);
+}
+
+function renderSubclassFeatures() {
+  subclassFeaturesDisplay.replaceChildren();
+
+  const selectedClass = CLASS_DATA.find(
+    (characterClass) => characterClass.ClassName === classSelect.value,
+  );
+  const selectedSubclass =
+    selectedClass && subclassSelect.value !== ""
+      ? getSubclasses(selectedClass)[Number(subclassSelect.value)]
+      : null;
+  if (!selectedSubclass) return;
+
+  const heading = document.createElement("h3");
+  heading.textContent = selectedSubclass.SubName ?? selectedSubclass.name ?? "Subclass Features";
+  subclassFeaturesDisplay.appendChild(heading);
+
+  if (selectedSubclass.description) {
+    const description = document.createElement("p");
+    description.textContent = selectedSubclass.description;
+    subclassFeaturesDisplay.appendChild(description);
+  }
+
+  const level = getSelectedLevel();
+  Object.entries(selectedSubclass)
+    .filter(([key, features]) => {
+      const match = /^LVL(\d+)$/i.exec(key);
+      return match && Number(match[1]) <= level && Array.isArray(features);
+    })
+    .sort(([first], [second]) => Number(first.slice(3)) - Number(second.slice(3)))
+    .forEach(([, features]) => appendFeatureList(subclassFeaturesDisplay, features));
+}
+
 // Create Class options
 CLASS_DATA.filter((characterClass) => characterClass.ClassName).forEach((characterClass) => {
   const option = document.createElement("option");
@@ -904,8 +991,8 @@ CLASS_DATA.filter((characterClass) => characterClass.ClassName).forEach((charact
 // When Class changes
 classSelect.addEventListener("change", () => {
   subclassSelect.innerHTML = `<option value="">Select a Subclass</option>`;
-
-  subclassDescription.textContent = "";
+  classFeaturesDisplay.replaceChildren();
+  subclassFeaturesDisplay.replaceChildren();
 
   const selectedClass = CLASS_DATA.find(
     (characterClass) => characterClass.ClassName === classSelect.value,
@@ -921,22 +1008,18 @@ classSelect.addEventListener("change", () => {
 
     subclassSelect.appendChild(option);
   });
+
+  renderClassFeatures();
 });
 
 // When Subclass changes
 subclassSelect.addEventListener("change", () => {
-  const selectedClass = CLASS_DATA.find(
-    (characterClass) => characterClass.ClassName === classSelect.value,
-  );
-  const selectedSubclass =
-    selectedClass && subclassSelect.value !== ""
-      ? getSubclasses(selectedClass)[Number(subclassSelect.value)]
-      : null;
+  renderSubclassFeatures();
+});
 
-  subclassDescription.textContent =
-    subclassSelect.value === ""
-      ? ""
-      : (selectedSubclass?.description ?? "");
+levelInput.addEventListener("input", () => {
+  renderClassFeatures();
+  renderSubclassFeatures();
 });
 
 function createCharacterSheet() {
