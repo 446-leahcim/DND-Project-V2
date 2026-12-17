@@ -836,38 +836,6 @@ const CLASS_DATA = [
         description: "Starting at 14th level, you can choose to become unstoppable when you enter a rage. If you do so, for the duration of the rage your speed cannot be reduced, and you are immune to the frightened, paralyzed, and stunned conditions. If you are frightened, paralyzed, or stunned, you can still take your bonus action to enter your rage and suspend the effects for the duration of the rage. When your rage ends, you suffer one level of exhaustion.",
       }]
     }];
-  
-// if (Options== "Character-inputs"){
-// let CharacterInputs = [
-//   {
-//     //Character header inputs
-//     name: "",
-//     level: "",
-//     background: "",
-//     PlayerName: "",
-//     Race: "",
-//     Alignment: "",
-//     XP: "",
-//     //Main Character inputs
-//     Procficiency: "",
-//     inspiration: false,
-//     Strength: "",
-//     Dexterity: "",
-//     Constitution: "",
-//     Intelligence: "",
-//     Wisdom: "",
-//     Charisma: "",
-//     //Hit point and AC stuff
-//     ArmorClass: "",
-//     Initiative: "",
-//     Speed: 30,
-//     HitPoints: "",
-//     //Attacks and Spells
-//     AttackName: "",
-//     ATKBonus: "",
-//     DamageType: "",
-//   },
-// ]};
 
 function getSubclasses(characterClass) {
   const subclassesByName = new Map();

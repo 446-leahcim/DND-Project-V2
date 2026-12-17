@@ -2,13 +2,15 @@
     margin: 0;
     padding: 0;
     font-size: small;
+    display: flex;
 }
 body{
     display: flex;
     justify-content: center;
+    flex-direction: column;
 }
 .MainContent{
-    width: fit-content;
+    width: 800px;
     height: 800px;
     padding: 5px;
     margin: auto;
@@ -17,8 +19,8 @@ body{
     border: 3px solid black;
     align-self: center;
     justify-self: center;
-    scroll-behavior: auto;
-
+    flex-direction: column;
+    flex-wrap: wrap;
 }
 #AlignmentChart{
     border-bottom: 2px solid black;
@@ -39,10 +41,18 @@ body{
     padding: 5px;
     width: fit-content;
     scroll-behavior: auto;
+    flex-direction: column;
+    
 }
 #RaceBox{
     margin: auto;
     border: 2px solid black;
     padding: 5px;
     width: fit-content;
+    flex-direction: column;
+}
+
+#characterOptions{
+    overflow: auto;
+    flex-direction: column;
 }
