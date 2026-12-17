@@ -1,12 +1,6 @@
-const Main = document.getElementById("MainContent");
-const Options = document.getElementById("dropbox");
-
-const classChoice = document.getElementById("ClassSelect");
-
 const classSelect = document.getElementById("classSelect");
 const subclassSelect = document.getElementById("SubclassSelect");
 const subclassDescription = document.getElementById("subclassDescription");
-const ClassFeatures = document.getElementById("Features");
 const CLASS_DATA = [
   {
     ClassName: "Artificer",
@@ -873,8 +867,32 @@ const CLASS_DATA = [
 //   },
 // ]};
 
+function getSubclasses(characterClass) {
+  const subclassesByName = new Map();
+
+  function collectSubclasses(value) {
+    if (!value || typeof value !== "object") return;
+
+    const subclassName = value.SubName ?? value.name;
+    if (value.origin && typeof subclassName === "string") {
+      const key = subclassName.trim().toLowerCase();
+      if (!subclassesByName.has(key)) subclassesByName.set(key, value);
+    }
+
+    Object.values(value).forEach(collectSubclasses);
+  }
+
+  collectSubclasses(characterClass);
+
+  if (characterClass.ClassName === "Barbarian") {
+    CLASS_DATA.filter((entry) => !entry.ClassName).forEach(collectSubclasses);
+  }
+
+  return [...subclassesByName.values()];
+}
+
 // Create Class options
-CLASS_DATA.forEach((characterClass) => {
+CLASS_DATA.filter((characterClass) => characterClass.ClassName).forEach((characterClass) => {
   const option = document.createElement("option");
 
   option.value = characterClass.ClassName;
@@ -895,11 +913,11 @@ classSelect.addEventListener("change", () => {
 
   if (!selectedClass) return;
 
-  selectedClass.subClass.forEach((subclass, index) => {
+  getSubclasses(selectedClass).forEach((subclass, index) => {
     const option = document.createElement("option");
 
     option.value = String(index);
-    option.textContent = subclass[0];
+    option.textContent = subclass.SubName ?? subclass.name ?? "Unnamed Subclass";
 
     subclassSelect.appendChild(option);
   });
@@ -911,12 +929,14 @@ subclassSelect.addEventListener("change", () => {
     (characterClass) => characterClass.ClassName === classSelect.value,
   );
   const selectedSubclass =
-    selectedClass?.subClass[Number(subclassSelect.value)];
+    selectedClass && subclassSelect.value !== ""
+      ? getSubclasses(selectedClass)[Number(subclassSelect.value)]
+      : null;
 
   subclassDescription.textContent =
     subclassSelect.value === ""
       ? ""
-      : (selectedSubclass?.[selectedSubclass.length - 1] ?? "");
+      : (selectedSubclass?.description ?? "");
 });
 
 function createCharacterSheet() {
@@ -931,10 +951,10 @@ function createCharacterSheet() {
   const selectedSubclass =
     subclassSelect.value === ""
       ? null
-      : selectedClass.subClass[Number(subclassSelect.value)];
+      : getSubclasses(selectedClass)[Number(subclassSelect.value)];
   const sheet = document.getElementById("character-sheet");
-  const name = document.getElementById("CharacterName").value.trim();
-  const level = document.getElementById("LV").value;
+  const name = document.getElementById("Name").value.trim();
+  const level = document.getElementById("LVLSelect").value;
   const primaryAttributes = Array.isArray(selectedClass.primaryAttribute)
     ? selectedClass.primaryAttribute.join(", ")
     : selectedClass.primaryAttribute;
@@ -961,12 +981,12 @@ function createCharacterSheet() {
 
   if (selectedSubclass) {
     const subclassHeading = document.createElement("h3");
-    subclassHeading.textContent = selectedSubclass[0];
+    subclassHeading.textContent =
+      selectedSubclass.SubName ?? selectedSubclass.name ?? "Unnamed Subclass";
     sheet.appendChild(subclassHeading);
 
     const subclassDescription = document.createElement("p");
-    subclassDescription.textContent =
-      selectedSubclass[selectedSubclass.length - 1];
+    subclassDescription.textContent = selectedSubclass.description ?? "";
     sheet.appendChild(subclassDescription);
   }
 }
@@ -1499,7 +1519,7 @@ const backgrounddisplay = document.getElementById("backgroundinput");
 
 const selectedBackground = backgrounddisplay?.value ?? "";
 const Backgrounddisplay = backGround.find(
-  ([backgroundName]) =>
-    backgroundName.trim().toLowerCase() ===
+  (background) =>
+    background.name.trim().toLowerCase() ===
     selectedBackground.trim().toLowerCase(),
 );

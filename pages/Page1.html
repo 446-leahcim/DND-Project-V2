@@ -12,18 +12,65 @@
     </div>
     <div class="MainContent">
         <div id="nameBox">
+            <label for="Name">Name</label>
             <input type="text" id="Name" style="margin: 0;">
-            <p style="margin: 0;">name</p>
         </div>
-        
-        <select id="AlignmentChart">
-            <option>Select Alignment</option>
-        </select>
+
+        <div id="characterOptions">
+            <label for="classSelect">Class
+                <select id="classSelect" name="class">
+                    <option value="">Choose a class</option>
+                </select>
+            </label>
+
+            <label for="SubclassSelect">Subclass
+                <select id="SubclassSelect" name="subclass">
+                    <option value="">Choose a subclass</option>
+                </select>
+            </label>
+
+            <label for="RaceSelect">Race
+                <select id="RaceSelect" name="race">
+                    <option value="">Choose a race</option>
+                </select>
+            </label>
+
+            <label for="SubraceSelect">Subrace
+                <select id="SubraceSelect" name="subrace">
+                    <option value="">Choose a subrace</option>
+                </select>
+            </label>
+
+            <label for="backgroundinput">Background
+                <select id="backgroundinput" name="background">
+                    <option value="">Choose a background</option>
+                </select>
+            </label>
+        </div>
+        <p id="subclassDescription"></p>
+
+        <label for="AlignmentChart">Alignment
+            <select id="AlignmentChart" name="alignment">
+                <option value="">Choose an alignment</option>
+                <option>Lawful Good</option>
+                <option>Neutral Good</option>
+                <option>Chaotic Good</option>
+                <option>Lawful Neutral</option>
+                <option>True Neutral</option>
+                <option>Chaotic Neutral</option>
+                <option>Lawful Evil</option>
+                <option>Neutral Evil</option>
+                <option>Chaotic Evil</option>
+            </select>
+        </label>
+
+        <div id="character-sheet"></div>
 
         <div id="LVLbox">
-        <input type="number" name="LVL" id="LVLSelect" min="1" max="20">
-        <p>Level</p>
+            <label for="LVLSelect">Level</label>
+            <input type="number" name="LVL" id="LVLSelect" min="1" max="20">
         </div>
     </div>
+    <script src="character inputs/CharacterClasses.js"></script>
 </body>
 </html>
