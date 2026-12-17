@@ -1,12 +1,7 @@
 const classSelect = document.getElementById("classSelect");
 const subclassSelect = document.getElementById("SubclassSelect");
 const subclassDescription = document.getElementById("subclassDescription");
-const raceSelect = document.getElementById("RaceSelect");
-const subraceSelect = document.getElementById("SubraceSelect");
-const backgroundSelect = document.getElementById("backgroundinput");
-const alignmentSelect = document.getElementById("AlignmentChart");
-const nameInput = document.getElementById("Name");
-const levelInput = document.getElementById("LVLSelect");
+const ClassFeatures = document.getElementById("Features");
 const CLASS_DATA = [
   {
     ClassName: "Artificer",
@@ -873,49 +868,6 @@ const CLASS_DATA = [
 //   },
 // ]};
 
-const RACE_DATA = [
-  { name: "Dragonborn", subraces: ["Black", "Blue", "Brass", "Bronze", "Copper", "Gold", "Green", "Red", "Silver", "White"] },
-  { name: "Dwarf", subraces: ["Hill Dwarf", "Mountain Dwarf"] },
-  { name: "Elf", subraces: ["Drow", "High Elf", "Wood Elf"] },
-  { name: "Gnome", subraces: ["Forest Gnome", "Rock Gnome"] },
-  { name: "Half-Elf", subraces: [] },
-  { name: "Half-Orc", subraces: [] },
-  { name: "Halfling", subraces: ["Lightfoot", "Stout"] },
-  { name: "Human", subraces: [] },
-  { name: "Tiefling", subraces: [] }
-];
-
-RACE_DATA.forEach((race) => {
-  const option = document.createElement("option");
-  option.value = race.name;
-  option.textContent = race.name;
-  raceSelect.appendChild(option);
-});
-
-function getSubclasses(characterClass) {
-  const subclassesByName = new Map();
-
-  function collectSubclasses(value) {
-    if (!value || typeof value !== "object") return;
-
-    const subclassName = value.SubName ?? value.name;
-    if (value.origin && typeof subclassName === "string") {
-      const key = subclassName.trim().toLowerCase();
-      if (!subclassesByName.has(key)) subclassesByName.set(key, value);
-    }
-
-    Object.values(value).forEach(collectSubclasses);
-  }
-
-  collectSubclasses(characterClass);
-
-  if (characterClass.ClassName === "Barbarian") {
-    CLASS_DATA.filter((entry) => !entry.ClassName).forEach(collectSubclasses);
-  }
-
-  return [...subclassesByName.values()];
-}
-
 // Create Class options
 CLASS_DATA.filter((characterClass) => characterClass.ClassName).forEach((characterClass) => {
   const option = document.createElement("option");
@@ -929,8 +881,8 @@ CLASS_DATA.filter((characterClass) => characterClass.ClassName).forEach((charact
 // When Class changes
 classSelect.addEventListener("change", () => {
   subclassSelect.innerHTML = `<option value="">Select a Subclass</option>`;
-
-  subclassDescription.textContent = "";
+  classFeaturesDisplay.replaceChildren();
+  subclassFeaturesDisplay.replaceChildren();
 
   const selectedClass = CLASS_DATA.find(
     (characterClass) => characterClass.ClassName === classSelect.value,
@@ -946,8 +898,6 @@ classSelect.addEventListener("change", () => {
 
     subclassSelect.appendChild(option);
   });
-
-  createCharacterSheet();
 });
 
 // When Subclass changes
@@ -956,16 +906,12 @@ subclassSelect.addEventListener("change", () => {
     (characterClass) => characterClass.ClassName === classSelect.value,
   );
   const selectedSubclass =
-    selectedClass && subclassSelect.value !== ""
-      ? getSubclasses(selectedClass)[Number(subclassSelect.value)]
-      : null;
+    selectedClass?.subClass[Number(subclassSelect.value)];
 
   subclassDescription.textContent =
     subclassSelect.value === ""
       ? ""
-      : (selectedSubclass?.description ?? "");
-
-  createCharacterSheet();
+      : (selectedSubclass?.[selectedSubclass.length - 1] ?? "");
 });
 
 function createCharacterSheet() {
@@ -1581,45 +1527,10 @@ const backGround = [
 ];
 const backgrounddisplay = document.getElementById("backgroundinput");
 
-subraceSelect.disabled = true;
 
-backGround
-  .slice()
-  .sort((a, b) => a.name.localeCompare(b.name))
-  .forEach((background) => {
-    const option = document.createElement("option");
-    option.value = background.name;
-    option.textContent = background.name;
-    backgrounddisplay.appendChild(option);
-  });
-
-raceSelect.addEventListener("change", () => {
-  subraceSelect.innerHTML = `<option value="">Choose a subrace</option>`;
-
-  const selectedRace = RACE_DATA.find((race) => race.name === raceSelect.value);
-  if (selectedRace) {
-    selectedRace.subraces.forEach((subrace) => {
-      const option = document.createElement("option");
-      option.value = subrace;
-      option.textContent = subrace;
-      subraceSelect.appendChild(option);
-    });
-  }
-
-  subraceSelect.disabled = !selectedRace || selectedRace.subraces.length === 0;
-  createCharacterSheet();
-});
-
-subraceSelect.addEventListener("change", createCharacterSheet);
-backgrounddisplay.addEventListener("change", createCharacterSheet);
-alignmentSelect.addEventListener("change", createCharacterSheet);
-nameInput.addEventListener("input", createCharacterSheet);
-levelInput.addEventListener("input", () => {
-  if (levelInput.value !== "") {
-    const level = Number(levelInput.value);
-    if (Number.isFinite(level)) {
-      levelInput.value = String(Math.min(20, Math.max(1, level)));
-    }
-  }
-  createCharacterSheet();
-});
+const selectedBackground = backgrounddisplay?.value ?? "";
+const Backgrounddisplay = backGround.find(
+  ([backgroundName]) =>
+    backgroundName.trim().toLowerCase() ===
+    selectedBackground.trim().toLowerCase(),
+);
