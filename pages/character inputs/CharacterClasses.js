@@ -1,8 +1,7 @@
 const classSelect = document.getElementById("classSelect");
 const subclassSelect = document.getElementById("SubclassSelect");
-const classFeaturesDisplay = document.getElementById("ClassFeatures");
-const subclassFeaturesDisplay = document.getElementById("subclassFeatures");
-const levelInput = document.getElementById("LVLSelect");
+const subclassDescription = document.getElementById("subclassDescription");
+const ClassFeatures = document.getElementById("Features");
 const CLASS_DATA = [
   {
     ClassName: "Artificer",
@@ -837,115 +836,6 @@ const CLASS_DATA = [
       }]
     }];
 
-function getSubclasses(characterClass) {
-  const subclassesByName = new Map();
-
-  function collectSubclasses(value) {
-    if (!value || typeof value !== "object") return;
-
-    const subclassName = value.SubName ?? value.name;
-    if (value.origin && typeof subclassName === "string") {
-      const key = subclassName.trim().toLowerCase();
-      if (!subclassesByName.has(key)) subclassesByName.set(key, value);
-    }
-
-    Object.values(value).forEach(collectSubclasses);
-  }
-
-  collectSubclasses(characterClass);
-
-  if (characterClass.ClassName === "Barbarian") {
-    CLASS_DATA.filter((entry) => !entry.ClassName).forEach(collectSubclasses);
-  }
-
-  return [...subclassesByName.values()];
-}
-
-function getSelectedLevel() {
-  const level = Number(levelInput.value);
-  return Number.isInteger(level) && level >= 1 ? level : 1;
-}
-
-function appendFeatureList(container, features) {
-  if (!Array.isArray(features) || features.length === 0) return;
-
-  const list = document.createElement("ul");
-
-  features.forEach((feature) => {
-    if (!feature || typeof feature !== "object") return;
-    if (!feature.name && !feature.description && !Array.isArray(feature.features)) return;
-
-    const item = document.createElement("li");
-    if (feature.name) {
-      const name = document.createElement("strong");
-      name.textContent = feature.name;
-      item.appendChild(name);
-    }
-
-    if (feature.description) {
-      const description = document.createElement("p");
-      description.textContent = feature.description;
-      item.appendChild(description);
-    }
-
-    appendFeatureList(item, feature.features);
-    list.appendChild(item);
-  });
-
-  if (list.childElementCount > 0) container.appendChild(list);
-}
-
-function renderClassFeatures() {
-  classFeaturesDisplay.replaceChildren();
-
-  const selectedClass = CLASS_DATA.find(
-    (characterClass) => characterClass.ClassName === classSelect.value,
-  );
-  if (!selectedClass) return;
-
-  const level = getSelectedLevel();
-  const heading = document.createElement("h3");
-  heading.textContent = `${selectedClass.ClassName} Features (Level ${level})`;
-  classFeaturesDisplay.appendChild(heading);
-
-  const features = (selectedClass.levels ?? [])
-    .filter((entry) => entry.level <= level)
-    .flatMap((entry) => entry.features ?? []);
-  appendFeatureList(classFeaturesDisplay, features);
-}
-
-function renderSubclassFeatures() {
-  subclassFeaturesDisplay.replaceChildren();
-
-  const selectedClass = CLASS_DATA.find(
-    (characterClass) => characterClass.ClassName === classSelect.value,
-  );
-  const selectedSubclass =
-    selectedClass && subclassSelect.value !== ""
-      ? getSubclasses(selectedClass)[Number(subclassSelect.value)]
-      : null;
-  if (!selectedSubclass) return;
-
-  const heading = document.createElement("h3");
-  heading.textContent = selectedSubclass.SubName ?? selectedSubclass.name ?? "Subclass Features";
-  subclassFeaturesDisplay.appendChild(heading);
-
-  if (selectedSubclass.description) {
-    const description = document.createElement("p");
-    description.textContent = selectedSubclass.description;
-    subclassFeaturesDisplay.appendChild(description);
-  }
-
-  const level = getSelectedLevel();
-  Object.entries(selectedSubclass)
-    .filter(([key, features]) => {
-      const match = /^LVL(\d+)$/i.exec(key);
-      return match && Number(match[1]) <= level && Array.isArray(features);
-    })
-    .sort(([first], [second]) => Number(first.slice(3)) - Number(second.slice(3)))
-    .forEach(([, features]) => appendFeatureList(subclassFeaturesDisplay, features));
-}
-
 // Create Class options
 CLASS_DATA.filter((characterClass) => characterClass.ClassName).forEach((characterClass) => {
   const option = document.createElement("option");
@@ -976,18 +866,20 @@ classSelect.addEventListener("change", () => {
 
     subclassSelect.appendChild(option);
   });
-
-  renderClassFeatures();
 });
 
 // When Subclass changes
 subclassSelect.addEventListener("change", () => {
-  renderSubclassFeatures();
-});
+  const selectedClass = CLASS_DATA.find(
+    (characterClass) => characterClass.ClassName === classSelect.value,
+  );
+  const selectedSubclass =
+    selectedClass?.subClass[Number(subclassSelect.value)];
 
-levelInput.addEventListener("input", () => {
-  renderClassFeatures();
-  renderSubclassFeatures();
+  subclassDescription.textContent =
+    subclassSelect.value === ""
+      ? ""
+      : (selectedSubclass?.[selectedSubclass.length - 1] ?? "");
 });
 
 function createCharacterSheet() {
@@ -995,7 +887,7 @@ function createCharacterSheet() {
     (characterClass) => characterClass.ClassName === classSelect.value,
   );
   if (!selectedClass) {
-    classSelect.focus();
+    document.getElementById("character-sheet").replaceChildren();
     return;
   }
 
@@ -1039,6 +931,42 @@ function createCharacterSheet() {
     const subclassDescription = document.createElement("p");
     subclassDescription.textContent = selectedSubclass.description ?? "";
     sheet.appendChild(subclassDescription);
+  }
+
+  if (raceSelect.value) {
+    const raceDetails = document.createElement("p");
+    const subrace = subraceSelect.value ? ` (${subraceSelect.value})` : "";
+    raceDetails.textContent = `Race: ${raceSelect.value}${subrace}`;
+    sheet.appendChild(raceDetails);
+  }
+
+  if (backgroundSelect.value) {
+    const backgroundDetails = document.createElement("p");
+    const background = backGround.find(
+      (entry) => entry.name === backgroundSelect.value,
+    );
+    backgroundDetails.textContent = `Background: ${backgroundSelect.value}`;
+    sheet.appendChild(backgroundDetails);
+
+    if (background) {
+      const backgroundSkills = document.createElement("p");
+      backgroundSkills.textContent = `Background Skills: ${background.skills}`;
+      sheet.appendChild(backgroundSkills);
+
+      const backgroundEquipment = document.createElement("p");
+      backgroundEquipment.textContent = `Equipment: ${background.equipment}`;
+      sheet.appendChild(backgroundEquipment);
+
+      const backgroundGold = document.createElement("p");
+      backgroundGold.textContent = `Additional Gold: ${background.additionalGold}`;
+      sheet.appendChild(backgroundGold);
+    }
+  }
+
+  if (alignmentSelect.value) {
+    const alignmentDetails = document.createElement("p");
+    alignmentDetails.textContent = `Alignment: ${alignmentSelect.value}`;
+    sheet.appendChild(alignmentDetails);
   }
 }
 const backGround = [
@@ -1570,7 +1498,7 @@ const backgrounddisplay = document.getElementById("backgroundinput");
 
 const selectedBackground = backgrounddisplay?.value ?? "";
 const Backgrounddisplay = backGround.find(
-  (background) =>
-    background.name.trim().toLowerCase() ===
+  ([backgroundName]) =>
+    backgroundName.trim().toLowerCase() ===
     selectedBackground.trim().toLowerCase(),
 );
