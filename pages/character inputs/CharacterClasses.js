@@ -1,6 +1,12 @@
 const classSelect = document.getElementById("classSelect");
 const subclassSelect = document.getElementById("SubclassSelect");
 const subclassDescription = document.getElementById("subclassDescription");
+const raceSelect = document.getElementById("RaceSelect");
+const subraceSelect = document.getElementById("SubraceSelect");
+const backgroundSelect = document.getElementById("backgroundinput");
+const alignmentSelect = document.getElementById("AlignmentChart");
+const nameInput = document.getElementById("Name");
+const levelInput = document.getElementById("LVLSelect");
 const CLASS_DATA = [
   {
     ClassName: "Artificer",
@@ -867,6 +873,25 @@ const CLASS_DATA = [
 //   },
 // ]};
 
+const RACE_DATA = [
+  { name: "Dragonborn", subraces: ["Black", "Blue", "Brass", "Bronze", "Copper", "Gold", "Green", "Red", "Silver", "White"] },
+  { name: "Dwarf", subraces: ["Hill Dwarf", "Mountain Dwarf"] },
+  { name: "Elf", subraces: ["Drow", "High Elf", "Wood Elf"] },
+  { name: "Gnome", subraces: ["Forest Gnome", "Rock Gnome"] },
+  { name: "Half-Elf", subraces: [] },
+  { name: "Half-Orc", subraces: [] },
+  { name: "Halfling", subraces: ["Lightfoot", "Stout"] },
+  { name: "Human", subraces: [] },
+  { name: "Tiefling", subraces: [] }
+];
+
+RACE_DATA.forEach((race) => {
+  const option = document.createElement("option");
+  option.value = race.name;
+  option.textContent = race.name;
+  raceSelect.appendChild(option);
+});
+
 function getSubclasses(characterClass) {
   const subclassesByName = new Map();
 
@@ -921,6 +946,8 @@ classSelect.addEventListener("change", () => {
 
     subclassSelect.appendChild(option);
   });
+
+  createCharacterSheet();
 });
 
 // When Subclass changes
@@ -937,6 +964,8 @@ subclassSelect.addEventListener("change", () => {
     subclassSelect.value === ""
       ? ""
       : (selectedSubclass?.description ?? "");
+
+  createCharacterSheet();
 });
 
 function createCharacterSheet() {
@@ -944,7 +973,7 @@ function createCharacterSheet() {
     (characterClass) => characterClass.ClassName === classSelect.value,
   );
   if (!selectedClass) {
-    classSelect.focus();
+    document.getElementById("character-sheet").replaceChildren();
     return;
   }
 
@@ -988,6 +1017,42 @@ function createCharacterSheet() {
     const subclassDescription = document.createElement("p");
     subclassDescription.textContent = selectedSubclass.description ?? "";
     sheet.appendChild(subclassDescription);
+  }
+
+  if (raceSelect.value) {
+    const raceDetails = document.createElement("p");
+    const subrace = subraceSelect.value ? ` (${subraceSelect.value})` : "";
+    raceDetails.textContent = `Race: ${raceSelect.value}${subrace}`;
+    sheet.appendChild(raceDetails);
+  }
+
+  if (backgroundSelect.value) {
+    const backgroundDetails = document.createElement("p");
+    const background = backGround.find(
+      (entry) => entry.name === backgroundSelect.value,
+    );
+    backgroundDetails.textContent = `Background: ${backgroundSelect.value}`;
+    sheet.appendChild(backgroundDetails);
+
+    if (background) {
+      const backgroundSkills = document.createElement("p");
+      backgroundSkills.textContent = `Background Skills: ${background.skills}`;
+      sheet.appendChild(backgroundSkills);
+
+      const backgroundEquipment = document.createElement("p");
+      backgroundEquipment.textContent = `Equipment: ${background.equipment}`;
+      sheet.appendChild(backgroundEquipment);
+
+      const backgroundGold = document.createElement("p");
+      backgroundGold.textContent = `Additional Gold: ${background.additionalGold}`;
+      sheet.appendChild(backgroundGold);
+    }
+  }
+
+  if (alignmentSelect.value) {
+    const alignmentDetails = document.createElement("p");
+    alignmentDetails.textContent = `Alignment: ${alignmentSelect.value}`;
+    sheet.appendChild(alignmentDetails);
   }
 }
 const backGround = [
@@ -1516,10 +1581,45 @@ const backGround = [
 ];
 const backgrounddisplay = document.getElementById("backgroundinput");
 
+subraceSelect.disabled = true;
 
-const selectedBackground = backgrounddisplay?.value ?? "";
-const Backgrounddisplay = backGround.find(
-  (background) =>
-    background.name.trim().toLowerCase() ===
-    selectedBackground.trim().toLowerCase(),
-);
+backGround
+  .slice()
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .forEach((background) => {
+    const option = document.createElement("option");
+    option.value = background.name;
+    option.textContent = background.name;
+    backgrounddisplay.appendChild(option);
+  });
+
+raceSelect.addEventListener("change", () => {
+  subraceSelect.innerHTML = `<option value="">Choose a subrace</option>`;
+
+  const selectedRace = RACE_DATA.find((race) => race.name === raceSelect.value);
+  if (selectedRace) {
+    selectedRace.subraces.forEach((subrace) => {
+      const option = document.createElement("option");
+      option.value = subrace;
+      option.textContent = subrace;
+      subraceSelect.appendChild(option);
+    });
+  }
+
+  subraceSelect.disabled = !selectedRace || selectedRace.subraces.length === 0;
+  createCharacterSheet();
+});
+
+subraceSelect.addEventListener("change", createCharacterSheet);
+backgrounddisplay.addEventListener("change", createCharacterSheet);
+alignmentSelect.addEventListener("change", createCharacterSheet);
+nameInput.addEventListener("input", createCharacterSheet);
+levelInput.addEventListener("input", () => {
+  if (levelInput.value !== "") {
+    const level = Number(levelInput.value);
+    if (Number.isFinite(level)) {
+      levelInput.value = String(Math.min(20, Math.max(1, level)));
+    }
+  }
+  createCharacterSheet();
+});
